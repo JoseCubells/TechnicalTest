@@ -1,0 +1,106 @@
+@host = https://localhost:7184
+@apikey = super-secret-key
+
+### 0) Health (debe dar 200 con API key)
+GET {{host}}/health
+X-API-KEY: {{apikey}}
+
+
+### 1) USERS - Create (201)
+POST {{host}}/users
+Content-Type: application/json
+X-API-KEY: {{apikey}}
+
+{
+  "name": "Juan",
+  "email": "juan@test.com"
+}
+
+
+### 2) USERS - List (200)
+GET {{host}}/users
+X-API-KEY: {{apikey}}
+
+
+### 3) USERS - List filter active (200)
+GET {{host}}/users?isActive=true
+X-API-KEY: {{apikey}}
+
+
+### 4) USERS - Get by id (ajusta el id si hace falta)
+GET {{host}}/users/1
+X-API-KEY: {{apikey}}
+
+
+### 5) USERS - Update (200)
+PUT {{host}}/users/1
+Content-Type: application/json
+X-API-KEY: {{apikey}}
+
+{
+  "name": "Juan Updated",
+  "email": "juan@test.com",
+  "isActive": true
+}
+
+
+### 6) ADDRESSES - Create for userId=1 (201)
+POST {{host}}/users/1/addresses
+Content-Type: application/json
+X-API-KEY: {{apikey}}
+
+{
+  "street": "Calle Falsa 123",
+  "city": "Asunción",
+  "country": "Paraguay",
+  "zipCode": "9999"
+}
+
+
+### 7) ADDRESSES - List for userId=1 (200)
+GET {{host}}/users/1/addresses
+X-API-KEY: {{apikey}}
+
+
+### 8) CURRENCIES - Create base PYG (201)
+POST {{host}}/currencies
+Content-Type: application/json
+X-API-KEY: {{apikey}}
+
+{
+  "code": "PYG",
+  "name": "Guarani",
+  "rateToBase": 1
+}
+
+
+### 9) CURRENCIES - Create USD (201)
+POST {{host}}/currencies
+Content-Type: application/json
+X-API-KEY: {{apikey}}
+
+{
+  "code": "USD",
+  "name": "US Dollar",
+  "rateToBase": 7300
+}
+
+
+### 10) CURRENCIES - List (200)
+GET {{host}}/currencies
+X-API-KEY: {{apikey}}
+
+
+### 11) CONVERT - 100 USD to PYG (200)
+POST {{host}}/currency/convert
+Content-Type: application/json
+X-API-KEY: {{apikey}}
+
+{
+  "fromCurrencyCode": "USD",
+  "toCurrencyCode": "PYG",
+  "amount": 100
+}
+
+### SECURITY - Without API key (must be 401)
+GET {{host}}/users
